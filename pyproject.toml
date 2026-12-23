@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytube-suprsonic"
+version = "0.1.0"
+description = "pytube's and pytubefix's YouTube class, working on servers: one MP4 with picture and sound, also where YouTube asks to confirm you're not a bot. No FFmpeg, no proxy, no cookies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Suprsonic", email = "support@suprsonic.ai" }]
+keywords = ["pytube", "pytubefix", "youtube", "youtube-downloader", "youtube-video-downloader", "download-youtube-videos", "not-a-bot", "botdetection", "mp4", "audio", "tiktok", "instagram", "yt-dlp", "suprsonic"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Topic :: Multimedia :: Video",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://suprsonic.ai/integrations/pytube?utm_source=pytube&utm_medium=pypi"
+Pricing = "https://suprsonic.ai/plans?utm_source=pytube&utm_medium=pypi"
+Source = "https://github.com/founden-bot/pytube-suprsonic"
+Issues = "https://github.com/founden-bot/pytube-suprsonic/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pytube_suprsonic"]
+
+[tool.hatch.build.targets.sdist]
+include = ["pytube_suprsonic/", "tests/test_pytube.py", "README.md", "LICENSE"]
