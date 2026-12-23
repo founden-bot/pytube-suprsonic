@@ -39,7 +39,25 @@ export SUPRSONIC_API_KEY=omk_...
 A key comes with 25 free credits, enough for 8 videos, and needs no card:
 [get a key](https://suprsonic.ai/get-api-key?utm_source=pytube&utm_medium=readme).
 
-<!--MEASURED-->
+## What works on a server
+
+On 23 December 2026 we asked for eight public YouTube videos from eight of GitHub's cloud machines, with the newest version of each
+package. [The runs are public](https://github.com/founden-bot/pytube-suprsonic/actions/workflows/measure.yml):
+
+| Package and call | Videos that arrived, of 64 | What it said otherwise |
+|---|---|---|
+| `pytube` 16.2.1, `get_highest_resolution()` | 7 | HTTP Error 404: Not Found, or 403: Forbidden |
+| `pytubefix` 11.5.0, `get_highest_resolution()` | 0 | detected as a bot, 403: Forbidden, or `None` |
+| `pytubefix` 11.5.0, any video file, also a silent one | 7 | detected as a bot, or 403: Forbidden |
+| `pytube-suprsonic`, `get_highest_resolution()` | 64 | |
+
+From a home connection it is another story: `pytube` 16.2.1 got all eight there, with FFmpeg installed to join picture and sound.
+**If your code only runs at home, run `pip install -U pytube`. It is free.** Version 15.0.0 of 2023, which many projects still have,
+gets none ("HTTP Error 400: Bad Request").
+
+What each error means, and every other way that still works:
+[pytube not working](https://suprsonic.ai/articles/pytube-not-working-python-youtube-download?utm_source=pytube&utm_medium=readme).
+
 ## Free where YouTube lets you in
 
 Hand over pytube once and it is asked first. What YouTube refuses comes through Suprsonic, from the same call:
