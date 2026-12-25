@@ -95,7 +95,7 @@ YouTube.first = pytube.YouTube  # or pytubefix.YouTube
 
 | | |
 |---|---|
-| A video, whatever its length (up to 3 hours and 2 GB) | 3 credits |
+| A video, whatever its length (up to 12 hours and 2 GB) | 3 credits |
 | Its sound only (`get_audio_only()`) | 2 credits |
 | Its title, author, length and views, when you have not downloaded it | 1 credit |
 | A playlist or channel, up to 200 videos with their titles | 1 credit |

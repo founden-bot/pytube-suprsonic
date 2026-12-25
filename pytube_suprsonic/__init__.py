@@ -33,7 +33,7 @@ __all__ = ["Channel", "Playlist", "Stream", "StreamQuery", "YouTube", "exception
 API = "https://suprsonic.ai/v1/video"
 KEY_PAGE = "https://suprsonic.ai/get-api-key?utm_source=pytube&utm_medium=package"
 CREDITS = {"mp4": 3, "m4a": 2}
-LONGEST_WAIT = 20 * 60  # seconds a file may take to be made: videos of up to three hours
+LONGEST_WAIT = 20 * 60  # seconds one ask waits for a file to be made; a later ask goes on with the same one
 CHUNK = 1024 * 1024
 
 
