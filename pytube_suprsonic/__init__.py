@@ -21,13 +21,14 @@ import urllib.request
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from datetime import datetime
 from functools import cached_property
+from pathlib import Path
 from typing import Any, BinaryIO
 from urllib.parse import parse_qs, urlparse
 
 from . import exceptions
 from .exceptions import NoKey, NotReady, PytubeError, RegexMatchError, Unreachable, VideoUnavailable
 
-__version__ = "0.1.0"
+__version__ = "0.1.2"
 __all__ = ["Channel", "Playlist", "Stream", "StreamQuery", "YouTube", "exceptions"]
 
 API = "https://suprsonic.ai/v1/video"
@@ -40,13 +41,22 @@ CHUNK = 1024 * 1024
 # The API
 
 
+def _saved_key() -> str:
+    try:
+        root = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        return (root / "suprsonic" / "key").read_text(encoding="utf-8").strip()
+    except (OSError, ValueError, RuntimeError):
+        return ""
+
+
 def _ask(path: str, body: dict[str, Any], video: str) -> dict[str, Any]:
     """One answer of the API. A long video is asked for again until its file is ready: asking is free, and asking again
     for the same file never starts or charges a second one."""
-    key = os.environ.get("SUPRSONIC_API_KEY", "").strip()
+    key = (os.environ.get("SUPRSONIC_API_KEY") or _saved_key()).strip()
     if not key:
         raise NoKey(
-            f"pytube-suprsonic needs a key: set SUPRSONIC_API_KEY to one from {KEY_PAGE} "
+            f"pytube-suprsonic needs a key: run `uvx suprsonic login` (saves ~/.config/suprsonic/key) or set "
+            f"SUPRSONIC_API_KEY from {KEY_PAGE} "
             f"(25 free credits, {CREDITS['mp4']} a video, {CREDITS['m4a']} its sound)"
         )
     until, failures = time.monotonic() + LONGEST_WAIT, 0
