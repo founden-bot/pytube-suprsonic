@@ -28,7 +28,7 @@ from urllib.parse import parse_qs, urlparse
 from . import exceptions
 from .exceptions import NoKey, NotReady, PytubeError, RegexMatchError, Unreachable, VideoUnavailable
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 __all__ = ["Channel", "Playlist", "Stream", "StreamQuery", "YouTube", "exceptions"]
 
 API = "https://suprsonic.ai/v1/video"

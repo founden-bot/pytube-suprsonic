@@ -102,7 +102,7 @@ YouTube.first = pytube.YouTube  # or pytubefix.YouTube
 | The same file again within an hour | nothing |
 | A video that does not arrive, or that pytube got by itself | nothing |
 
-500 credits are $9 once, and do not expire: about 166 videos. Monthly plans bring a video to about $0.03
+500 credits are $9 once, valid for 12 months: about 166 videos. Monthly plans bring a video to about $0.03
 ([prices](https://suprsonic.ai/plans?utm_source=pytube&utm_medium=readme)). `stream.credits` says what a file cost.
 
 ## When something goes wrong
